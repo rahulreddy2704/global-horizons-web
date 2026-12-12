@@ -15,6 +15,7 @@
      Use sand-dark on paper only. On mist cards use navy or slate for text. Do not change this value. */
   --color-sand-dark: #8a6a35;
   --color-slate: #5b6b70;
+  --color-error: #9b2c2c;      /* form errors on paper: ~7:1 contrast */
 
   --font-display: "Instrument Serif", Georgia, serif;
   --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;

@@ -97,6 +97,12 @@ export const finder = {
   restartLabel: 'Start again',
   next: 'Next',
   back: 'Back',
+  seeResult: 'See my suggestion',
+  pickFirst: 'Choose one option to continue.',
+  progressText: (n: number, total: number) => `Question ${n} of ${total}`,
+  resultProgress: 'Your suggestion',
+  adviceLabel: 'Where you are now',
+  timingLabel: 'Timing',
 };
 
 // Generic preparation checklists. Not legal advice; exact documents depend on the country and visa type.
@@ -107,6 +113,13 @@ export const checklists = [
   { key: 'business', tab: 'Business', items: ['Valid passport', 'Company registration documents', 'Invitation from overseas business contact', 'Business plan or meeting agenda', 'Financial statements'] },
 ];
 export const checklistNote = 'A general starting point, not legal advice. Exact documents depend on the country and visa type.';
+export const checklistUi = {
+  copy: 'Copy checklist',
+  copied: 'Copied to your clipboard.',
+  copyFailed: 'Copy failed. Select the list and copy it manually.',
+  progress: (done: number, total: number) => `${done} of ${total} ready`,
+  intro: 'Tick items off as you gather them. Progress stays on this page only and resets when you reload.',
+};
 
 export const process = [
   { step: '01', title: 'Tell us your goals', body: 'Share your destination ideas, background, budget and timeline.' },
