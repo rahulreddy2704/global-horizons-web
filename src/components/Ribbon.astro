@@ -1,0 +1,25 @@
+---
+// Navy band with the four process steps. A slow marquee on small screens; a static row from md up.
+// The duplicate copy is aria-hidden so screen readers hear the list once.
+import { ribbon } from '../data/site';
+---
+<section aria-label="Our four steps" class="overflow-hidden bg-navy py-6 text-paper">
+  <div class="flex w-max animate-marquee motion-reduce:animate-none hover:[animation-play-state:paused] md:w-full md:animate-none">
+    <ol class="flex gap-10 px-6 md:mx-auto md:grid md:w-full md:max-w-6xl md:grid-cols-4 md:gap-6">
+      {ribbon.map((text, i) => (
+        <li class="flex shrink-0 items-center gap-4 whitespace-nowrap md:whitespace-normal">
+          <span class="font-display text-3xl tabular-nums text-sand">{String(i + 1).padStart(2, '0')}</span>
+          <span class="text-base font-medium md:text-lg">{text}</span>
+        </li>
+      ))}
+    </ol>
+    <ol aria-hidden="true" class="flex gap-10 px-6 md:hidden">
+      {ribbon.map((text, i) => (
+        <li class="flex shrink-0 items-center gap-4 whitespace-nowrap">
+          <span class="font-display text-3xl tabular-nums text-sand">{String(i + 1).padStart(2, '0')}</span>
+          <span class="text-base font-medium">{text}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
