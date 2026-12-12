@@ -87,7 +87,8 @@ const total = finder.questions.length;
   let step = 0;
   let answers: Answers = {};
 
-  function showStep(i: number) {
+  // focus is false on first render so the page does not jump to the finder on load.
+  function showStep(i: number, focus = true) {
     steps.forEach((s, idx) => (s.hidden = idx !== i));
     backBtn.hidden = i === 0;
     nextBtn.textContent = i === total - 1 ? finder.seeResult : finder.next;
@@ -95,7 +96,7 @@ const total = finder.questions.length;
     bar.style.width = `${((i + 1) / total) * 100}%`;
     progressBar.setAttribute('aria-valuenow', String(i + 1));
     errorEl.textContent = '';
-    steps[i].querySelector<HTMLInputElement>('input')?.focus();
+    if (focus) steps[i].querySelector<HTMLInputElement>('input')?.focus();
   }
 
   function showResult() {
@@ -155,5 +156,5 @@ const total = finder.questions.length;
   });
 
   result.querySelector<HTMLButtonElement>('[data-restart]')!.addEventListener('click', restart);
-  showStep(0);
+  showStep(0, false);
 </script>
