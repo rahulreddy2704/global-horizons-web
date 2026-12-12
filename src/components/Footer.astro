@@ -1,0 +1,44 @@
+---
+// Footer: wordmark, links, contact, the concept note (required), agency credit and copyright.
+import { brand, contact, footer } from '../data/site';
+
+const { base = '' } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="bg-navy-deep text-paper">
+  <div class="mx-auto max-w-6xl px-6 py-16 md:py-20">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="font-display text-4xl">{brand.name}</p>
+        <p class="mt-3 text-paper/75">{brand.tagline}</p>
+        <span class="mt-6 inline-flex rounded-full border border-sand/40 px-3.5 py-1.5 text-sm text-sand">Concept website</span>
+        <p class="mt-6 max-w-md text-sm text-paper/75">{brand.conceptNote}</p>
+      </div>
+
+      <nav aria-label="Footer" class="md:col-span-3">
+        <p class="text-sm font-semibold uppercase tracking-[0.12em] text-sand">Explore</p>
+        <ul class="mt-5 space-y-3">
+          {footer.links.map((l) => (
+            <li><a href={base + l.href} class="text-paper/85 underline-offset-4 hover:text-paper hover:underline">{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="md:col-span-4">
+        <p class="text-sm font-semibold uppercase tracking-[0.12em] text-sand">Contact</p>
+        <ul class="mt-5 space-y-3 text-paper/85">
+          <li><a href={`tel:${contact.phone.replace(/\s/g, '')}`} class="underline-offset-4 hover:underline">{contact.phone}</a></li>
+          <li><a href={`mailto:${contact.email}`} class="break-all underline-offset-4 hover:underline">{contact.email}</a></li>
+          <li>{contact.address.join(', ')}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-3 border-t border-paper/15 pt-6 text-sm text-paper/75 md:flex-row md:items-center md:justify-between">
+      <p>© {year} {brand.name}. Illustrative concept.</p>
+      <p>
+        <a href={brand.agency.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-paper">{footer.builtBy}<span class="sr-only"> (opens in a new tab)</span></a>
+      </p>
+    </div>
+  </div>
+</footer>
