@@ -17,7 +17,8 @@ const count = testimonials.length;
   <div class="mt-12" role="region" aria-roledescription="carousel" aria-label="Client stories">
     <ul id="stories-track" tabindex="0" aria-label="Client stories, scroll sideways to see more" class="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 motion-reduce:scroll-auto">
       {testimonials.map((t, i) => (
-        <li role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`} class="w-[85vw] max-w-md shrink-0 snap-start md:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]">
+        <li class="w-[85vw] max-w-md shrink-0 snap-start md:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]">
+          <div role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`} class="h-full">
           <figure class="flex h-full flex-col rounded-card bg-mist p-8">
             {showTestimonials && (
               <span class="self-start rounded-full bg-navy px-3 py-1 text-sm font-semibold text-paper">Sample</span>
@@ -27,6 +28,7 @@ const count = testimonials.length;
               <span class="font-semibold text-navy">{t.name}</span> · {t.role}
             </figcaption>
           </figure>
+          </div>
         </li>
       ))}
     </ul>
