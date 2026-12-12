@@ -1,0 +1,326 @@
+---
+// 009 • Book a consultation. Three-step form. Inline validation on Next (never advances with a missing or invalid
+// required field). Back keeps every answer because steps are hidden, not removed. Sends to PUBLIC_FORM_ENDPOINT if set,
+// otherwise opens WhatsApp with a summary.
+import { Image } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import { consult, contact, destinations } from '../data/site';
+import { photo } from '../lib/images';
+
+const img = photo('consult-desk.jpg');
+const input = 'mt-2 w-full rounded-input border-2 border-navy/20 bg-paper px-4 py-3 text-navy placeholder:text-slate/70 transition focus:border-teal aria-[invalid=true]:border-error';
+const tel = contact.phone.replace(/\s/g, '');
+const hasCount = consult.steps.length;
+const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-card border-2 border-navy/15 bg-paper px-4 py-3 transition hover:border-navy/40 has-[:checked]:border-navy has-[:checked]:bg-mist has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-teal';
+---
+<section id="consult" aria-labelledby="consult-title" class="mx-auto max-w-6xl px-6 py-28 md:py-36">
+  <div class="overflow-hidden rounded-panel bg-navy text-paper">
+    <div class="grid lg:grid-cols-12">
+      <div class="p-8 md:p-12 lg:col-span-5">
+        <Eyebrow number="009" label={consult.eyebrow} tone="dark" />
+        <h2 id="consult-title" class="mt-6 text-5xl md:text-6xl">Let’s plan <em class="italic text-sand">your next step.</em></h2>
+        <p class="mt-5 text-paper/80">{consult.lead}</p>
+
+        <dl class="mt-10 space-y-6">
+          <div>
+            <dt class="text-sm text-sand">Phone</dt>
+            <dd class="mt-1 text-lg"><a href={`tel:${tel}`} class="underline-offset-4 hover:underline">{contact.phone}</a></dd>
+          </div>
+          <div>
+            <dt class="text-sm text-sand">WhatsApp</dt>
+            <dd class="mt-1 text-lg">
+              <a href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappText)}`} target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:underline">Message us on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm text-sand">Email</dt>
+            <dd class="mt-1 text-lg"><a href={`mailto:${contact.email}`} class="break-all underline-offset-4 hover:underline">{contact.email}</a></dd>
+          </div>
+          <div>
+            <dt class="text-sm text-sand">Office</dt>
+            <dd class="mt-1 text-lg">
+              {contact.address.map((line) => <span class="block">{line}</span>)}
+              <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" class="mt-2 inline-block text-base underline-offset-4 hover:underline">View on map<span class="sr-only"> (opens in a new tab)</span></a>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm text-sand">Hours</dt>
+            <dd class="mt-1 text-lg">{contact.hours.map((line) => <span class="block">{line}</span>)}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="bg-paper p-6 text-navy md:p-12 lg:col-span-7">
+        <div class="overflow-hidden rounded-card">
+          <Image src={img.src} alt={img.alt} loading="lazy" sizes="(min-width: 1024px) 40vw, 100vw" class="aspect-[16/7] w-full object-cover" />
+        </div>
+
+        <div id="consult-flow" class="mt-8">
+          <ol class="flex items-center gap-4" aria-label="Form progress">
+            {consult.steps.map((s, i) => (
+              <li class="flex items-center gap-2" data-dot-item>
+                <span data-dot data-active={i === 0 ? 'true' : 'false'} class="grid size-8 place-items-center rounded-full border-2 border-navy/30 text-sm font-semibold tabular-nums data-[active=true]:border-navy data-[active=true]:bg-navy data-[active=true]:text-paper">{i + 1}</span>
+                <span class="hidden text-sm text-slate sm:inline">{s}</span>
+              </li>
+            ))}
+          </ol>
+          <p id="consult-step-text" aria-live="polite" class="mt-4 text-sm font-semibold text-navy">{consult.stepText(1, hasCount, consult.steps[0])}</p>
+
+          <form id="consult-form" novalidate class="mt-6" aria-labelledby="consult-title">
+            <fieldset data-step="0" class="space-y-6">
+              <legend class="font-display text-3xl">{consult.steps[0]}</legend>
+              <p class="-mt-4 text-slate">{consult.stepIntro[0]}</p>
+
+              <div>
+                <label for="f-name" class="block text-sm font-semibold">{consult.labels.name} <span class="font-normal text-slate">({consult.requiredTag})</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required data-check="text" data-error-id="e-name" aria-describedby="e-name" placeholder={consult.placeholders.name} class={input} />
+                <p id="e-name" hidden class="mt-1.5 text-sm font-semibold text-error"></p>
+              </div>
+              <div>
+                <label for="f-email" class="block text-sm font-semibold">{consult.labels.email} <span class="font-normal text-slate">({consult.requiredTag})</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required data-check="email" data-error-id="e-email" aria-describedby="e-email" placeholder={consult.placeholders.email} class={input} />
+                <p id="e-email" hidden class="mt-1.5 text-sm font-semibold text-error"></p>
+              </div>
+              <div>
+                <label for="f-phone" class="block text-sm font-semibold">{consult.labels.phone} <span class="font-normal text-slate">({consult.requiredTag})</span></label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" required data-check="phone" data-error-id="e-phone" aria-describedby="e-phone" placeholder={consult.placeholders.phone} class={input} />
+                <p id="e-phone" hidden class="mt-1.5 text-sm font-semibold text-error"></p>
+              </div>
+            </fieldset>
+
+            <fieldset data-step="1" hidden class="space-y-6">
+              <legend class="font-display text-3xl">{consult.steps[1]}</legend>
+              <p class="-mt-4 text-slate">{consult.stepIntro[1]}</p>
+
+              <div>
+                <label for="f-interest" class="block text-sm font-semibold">{consult.labels.interest} <span class="font-normal text-slate">({consult.requiredTag})</span></label>
+                <select id="f-interest" name="interest" required data-check="select" data-error-id="e-interest" aria-describedby="e-interest" class={input}>
+                  <option value="">{consult.choose}</option>
+                  {consult.interests.map((o) => <option value={o}>{o}</option>)}
+                </select>
+                <p id="e-interest" hidden class="mt-1.5 text-sm font-semibold text-error"></p>
+              </div>
+              <div>
+                <label for="f-destination" class="block text-sm font-semibold">{consult.labels.destination} <span class="font-normal text-slate">({consult.optionalTag})</span></label>
+                <select id="f-destination" name="destination" class={input}>
+                  <option value="">{consult.choose}</option>
+                  {consult.destinations.map((o) => <option value={o}>{o}</option>)}
+                </select>
+              </div>
+              <div>
+                <label for="f-timeline" class="block text-sm font-semibold">{consult.labels.timeline} <span class="font-normal text-slate">({consult.optionalTag})</span></label>
+                <select id="f-timeline" name="timeline" class={input}>
+                  <option value="">{consult.choose}</option>
+                  {consult.timelines.map((o) => <option value={o}>{o}</option>)}
+                </select>
+              </div>
+              <div>
+                <label for="f-message" class="block text-sm font-semibold">{consult.labels.message}</label>
+                <textarea id="f-message" name="message" rows="3" placeholder={consult.placeholders.message} class={input}></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset data-step="2" hidden class="space-y-6">
+              <legend class="font-display text-3xl">{consult.steps[2]}</legend>
+              <p class="-mt-4 text-slate">{consult.stepIntro[2]}</p>
+
+              <div>
+                <p id="l-mode" class="block text-sm font-semibold">{consult.labels.mode} <span class="font-normal text-slate">({consult.requiredTag})</span></p>
+                <div role="radiogroup" aria-labelledby="l-mode" data-check="group" data-error-id="e-mode" class="mt-3 grid gap-2 sm:grid-cols-2">
+                  {consult.contactModes.map((m) => (
+                    <label class={choice}>
+                      <input type="radio" name="mode" value={m} class="peer sr-only" />
+                      <span aria-hidden="true" class="grid size-5 shrink-0 place-items-center rounded-full border-2 border-navy/40 peer-checked:border-navy">
+                        <span class="size-2.5 rounded-full bg-navy opacity-0 transition peer-checked:opacity-100"></span>
+                      </span>
+                      <span>{m}</span>
+                    </label>
+                  ))}
+                </div>
+                <p id="e-mode" hidden class="mt-1.5 text-sm font-semibold text-error"></p>
+              </div>
+
+              <div>
+                <label class="flex cursor-pointer items-start gap-3 rounded-card bg-mist p-4">
+                  <input type="checkbox" name="consent" value="yes" data-check="consent" data-error-id="e-consent" aria-describedby="e-consent" class="mt-1 size-5 shrink-0 accent-navy" />
+                  <span class="text-sm">{consult.labels.consent} <span class="text-slate">({consult.requiredTag})</span></span>
+                </label>
+                <p id="e-consent" hidden class="mt-1.5 text-sm font-semibold text-error"></p>
+                <p class="mt-3 text-sm text-slate">{consult.privacy}</p>
+              </div>
+            </fieldset>
+
+            <p id="consult-summary" aria-live="polite" class="mt-6 min-h-6 text-sm font-semibold text-error"></p>
+            <p id="consult-send-error" data-send-error hidden role="alert" class="mt-2 text-sm font-semibold text-error">{consult.sendError}</p>
+
+            <div class="mt-6 flex items-center justify-between gap-4">
+              <button type="button" data-back hidden class="rounded-full px-5 py-3 font-semibold text-navy underline-offset-4 hover:underline">{consult.back}</button>
+              <button type="submit" data-next class="ml-auto rounded-full bg-navy px-7 py-3.5 font-semibold text-paper transition hover:bg-navy-deep disabled:opacity-60">{consult.next}</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="consult-success" hidden tabindex="-1" role="status" class="focus:outline-none">
+          <h3 class="font-display text-4xl">{consult.successTitle}</h3>
+          <p class="mt-4 text-slate">{consult.successBody}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { consult, contact } from '../data/site';
+  import { isEmail, isPhone } from '../lib/consult';
+
+  const form = document.getElementById('consult-form') as HTMLFormElement;
+  const flow = document.getElementById('consult-flow') as HTMLElement;
+  const success = document.getElementById('consult-success') as HTMLElement;
+  const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-step]'));
+  const total = steps.length;
+  const nextBtn = form.querySelector<HTMLButtonElement>('[data-next]')!;
+  const backBtn = form.querySelector<HTMLButtonElement>('[data-back]')!;
+  const stepText = document.getElementById('consult-step-text') as HTMLElement;
+  const summary = document.getElementById('consult-summary') as HTMLElement;
+  const sendError = form.querySelector<HTMLElement>('[data-send-error]')!;
+  const dots = Array.from(document.querySelectorAll<HTMLElement>('[data-dot]'));
+  let step = 0;
+
+  function problem(el: HTMLElement): string | null {
+    const kind = el.dataset.check;
+    if (kind === 'group') {
+      return el.querySelector('input:checked') ? null : consult.errors.mode;
+    }
+    if (kind === 'consent') {
+      return (el as HTMLInputElement).checked ? null : consult.errors.consent;
+    }
+    const value = (el as HTMLInputElement).value.trim();
+    if (!value) return consult.errors.required;
+    if (kind === 'email' && !isEmail(value)) return consult.errors.email;
+    if (kind === 'phone' && !isPhone(value)) return consult.errors.phone;
+    return null;
+  }
+
+  // Validates every required control in a step. Returns the controls that failed, and sets their messages.
+  function checkStep(i: number): HTMLElement[] {
+    const bad: HTMLElement[] = [];
+    steps[i].querySelectorAll<HTMLElement>('[data-check]').forEach((el) => {
+      const msg = problem(el);
+      const errEl = document.getElementById(el.dataset.errorId ?? '');
+      el.setAttribute('aria-invalid', String(Boolean(msg)));
+      if (errEl) {
+        errEl.textContent = msg ?? '';
+        errEl.hidden = !msg;
+      }
+      if (msg) bad.push(el);
+    });
+    return bad;
+  }
+
+  function go(i: number, focus: boolean) {
+    step = i;
+    steps.forEach((s, idx) => (s.hidden = idx !== i));
+    backBtn.hidden = i === 0;
+    nextBtn.textContent = i === total - 1 ? consult.submit : consult.next;
+    stepText.textContent = consult.stepText(i + 1, total, consult.steps[i]);
+    dots.forEach((d, idx) => (d.dataset.active = String(idx === i)));
+    summary.textContent = '';
+    sendError.hidden = true;
+    if (focus) steps[i].querySelector<HTMLElement>('input, select, textarea')?.focus();
+  }
+
+  function values() {
+    const fd = new FormData(form);
+    const get = (k: string) => String(fd.get(k) ?? '').trim();
+    return {
+      name: get('name'),
+      email: get('email'),
+      phone: get('phone'),
+      interest: get('interest'),
+      destination: get('destination') || consult.notGiven,
+      timeline: get('timeline') || consult.notGiven,
+      message: get('message'),
+      mode: get('mode'),
+    };
+  }
+
+  function summaryText(v: ReturnType<typeof values>) {
+    return [
+      contact.whatsappText,
+      `Name: ${v.name}`,
+      `Email: ${v.email}`,
+      `Phone: ${v.phone}`,
+      `Interest: ${v.interest}`,
+      `Destination: ${v.destination}`,
+      `Timing: ${v.timeline}`,
+      `Preferred contact: ${v.mode}`,
+      v.message ? `Message: ${v.message}` : '',
+      '',
+      'Sent from the Global Horizons concept website.',
+    ].filter((l, idx, arr) => l !== '' || arr[idx - 1] !== '').join('\n');
+  }
+
+  function showSuccess() {
+    flow.hidden = true;
+    success.hidden = false;
+    success.focus();
+  }
+
+  async function submit() {
+    const v = values();
+    const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
+    sendError.hidden = true;
+
+    if (!endpoint) {
+      window.open(`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(summaryText(v))}`, '_blank', 'noopener');
+      showSuccess();
+      return;
+    }
+
+    nextBtn.disabled = true;
+    nextBtn.textContent = consult.sending;
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...v, source: 'global-horizons-concept' }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      showSuccess();
+    } catch {
+      sendError.hidden = false;
+    } finally {
+      nextBtn.disabled = false;
+      nextBtn.textContent = consult.submit;
+    }
+  }
+
+  function next() {
+    const bad = checkStep(step);
+    if (bad.length) {
+      summary.textContent = consult.fixFields(bad.length);
+      const first = bad[0];
+      (first.matches('[role="radiogroup"]') ? first.querySelector<HTMLElement>('input') : first)?.focus();
+      return;
+    }
+    if (step < total - 1) go(step + 1, true);
+    else submit();
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    next();
+  });
+
+  backBtn.addEventListener('click', () => {
+    if (step > 0) go(step - 1, true); // no validation on Back; every answer stays in place
+  });
+
+  // Prefill from the services and finder sections opens the form on the requested step.
+  document.addEventListener('consult:goto', (e) => {
+    const target = (e as CustomEvent<number>).detail - 1;
+    if (target >= 0 && target < total) go(target, false);
+  });
+
+  go(0, false);
+</script>
