@@ -12,7 +12,7 @@ export const brand = {
 };
 
 export const contact = {
-  whatsapp: import.meta.env.PUBLIC_WHATSAPP_NUMBER || '910000000000',
+  whatsapp: import.meta.env?.PUBLIC_WHATSAPP_NUMBER || '910000000000', // ?. keeps this importable from plain Node unit tests
   whatsappText: 'Hello Global Horizons, I would like to book a consultation.',
   phone: '+91 90000 00000',
   email: 'hello@globalhorizons.example',
