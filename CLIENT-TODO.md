@@ -11,9 +11,10 @@ Everything below is placeholder or illustrative content. Replace or confirm each
 | 5 | Maps link | `src/data/site.ts` → `contact.mapsUrl` | Google Maps search for Ameerpet |
 | 6 | Opening hours | `src/data/site.ts` → `contact.hours` | Mon–Sat 10 AM–7 PM (confirm) |
 | 7 | Form endpoint (empty = form opens WhatsApp with a summary) | env `PUBLIC_FORM_ENDPOINT` (see `.env.example`) | empty |
-| 8 | Production domain (canonical, OG, sitemap, robots, JSON-LD) | env `PUBLIC_SITE_URL`, fallback in `astro.config.mjs` | `https://global-horizons.vercel.app` |
+| 8 | Production domain (canonical, OG, sitemap, robots, JSON-LD). **Set this on the client's real domain at deploy.** | env `PUBLIC_SITE_URL`, fallback in `astro.config.mjs` | unset (preview, noindex) |
+| 8a | Indexing gate: unset or any `*.vercel.app` URL gives `noindex,nofollow`, `Disallow: /` in robots.txt and no sitemap. A real domain turns indexing on. Keep the rule identical in `astro.config.mjs` and `src/data/site.ts` (`indexable`). | `src/data/site.ts` → `indexable`, `src/layouts/Base.astro`, `src/pages/robots.txt.ts`, `astro.config.mjs` | noindex until `PUBLIC_SITE_URL` is a real domain |
 | 9 | Agency link and name, confirm `smanvit.com` is the right domain | `src/data/site.ts` → `brand.agency` | `https://smanvit.com`, `Smanv Info Tech Private Limited` |
-| 10 | Testimonials on or off, and their wording | `src/data/site.ts` → `showTestimonials` (default `false`), `testimonials` | Illustrative quotes; `showTestimonials` adds a visible "Sample" tag to each card |
+| 10 | Testimonials section: off by default, and not rendered at all. Turn on with env `PUBLIC_SHOW_TESTIMONIALS=true` at build time. When on, every card shows a "Sample" tag. Replace the quotes with real, consented testimonials before turning it on. | env `PUBLIC_SHOW_TESTIMONIALS` → `src/data/site.ts` `showTestimonials`; quotes in `testimonials` | off; illustrative quotes |
 | 11 | FAQ wording on the first conversation (no price promise, check the policy) | `src/data/site.ts` → `faqs` entry "What happens in the first conversation?" | Describes the first conversation without quoting a fee |
 | 12 | "48h to your first consultation" stat (illustrative, caption says so) | `src/data/site.ts` → `stats[0]`, `statsNote` | `48h` |
 | 13 | Official destination links: confirm each is still the right page | `src/data/site.ts` → `destinations[].official` | Canada, UK, Australia, US, Germany, Ireland official sites |

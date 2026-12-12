@@ -1,7 +1,18 @@
 // End-to-end checks for the landing page. Runs on the desktop and mobile projects (playwright.config.ts).
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { consult, destinations, faqs, finder, services, stats } from '../src/data/site';
+import { consult, destinations, faqs, finder, services, stats, testimonials } from '../src/data/site';
+
+// The same environment the build used (see playwright webServer and CLIENT-TODO.md).
+const testimonialsOn = process.env.PUBLIC_SHOW_TESTIMONIALS === 'true';
+const siteUrl = process.env.PUBLIC_SITE_URL || '';
+const gateOpen = siteUrl !== '' && !siteUrl.includes('vercel.app');
+
+async function expectNoSeriousA11y(page: Page) {
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(' | ')}`)).toEqual([]);
+}
 
 
 async function gotoHome(page: Page) {
@@ -60,17 +71,21 @@ test('mobile menu: a link closes the menu and includes Get ready', async ({ page
   await expect(page.locator('#mobile-menu')).toBeHidden();
 });
 
-test('pathway finder: all 36 answer combinations recommend and prefill the form', async ({ page }) => {
-  test.setTimeout(420_000);
-  await gotoHome(page);
-  const finderSection = page.locator('#finder');
-  await finderSection.scrollIntoViewIfNeeded();
+// One test per goal (9 stage × timeline combinations each), so the four run in parallel and a failure names its goal.
+// Reduced motion turns Lenis smooth scroll off, so element positions settle and clicks are stable under parallel load.
+// This group checks recommendation logic, which does not depend on motion; motion has its own tests below.
+const [finderGoal, finderStage, finderTimeline] = finder.questions;
+test.describe('pathway finder combinations', () => {
+test.use({ reducedMotion: 'reduce' });
+for (const goal of finderGoal.options.map((o) => o.value)) {
+  test(`pathway finder: every stage and timeline for "${goal}" recommends and prefills the form`, async ({ page }) => {
+    test.setTimeout(300_000);
+    await gotoHome(page);
+    await page.locator('#finder').scrollIntoViewIfNeeded();
 
-  const [q0, q1, q2] = finder.questions;
-  let run = 0;
-  for (const goal of q0.options.map((o) => o.value)) {
-    for (const stage of q1.options.map((o) => o.value)) {
-      for (const timeline of q2.options.map((o) => o.value)) {
+    let run = 0;
+    for (const stage of finderStage.options.map((o) => o.value)) {
+      for (const timeline of finderTimeline.options.map((o) => o.value)) {
         if (run > 0) await page.locator('#finder [data-restart]').click();
         run += 1;
 
@@ -93,8 +108,9 @@ test('pathway finder: all 36 answer combinations recommend and prefill the form'
         await expect(page.locator('#consult-form fieldset[data-step="1"]')).toBeVisible();
       }
     }
-  }
-  expect(run).toBe(36);
+    expect(run).toBe(finderStage.options.length * finderTimeline.options.length);
+  });
+}
 });
 
 test('pathway finder: cannot continue without an answer', async ({ page }) => {
@@ -214,7 +230,6 @@ test('illustrative labels stay visible', async ({ page }) => {
   await gotoHome(page);
   await expect(page.locator('body')).toContainText('Concept website');
   await expect(page.locator('body')).toContainText('Figures are illustrative.');
-  await expect(page.locator('body')).toContainText('Illustrative client stories');
   await expect(page.locator('body')).toContainText('Not a real consultancy or legal/immigration service.');
 });
 
@@ -257,7 +272,47 @@ test('404 page is styled and links home', async ({ page }) => {
   await expect(page.locator('a[href="/"]').first()).toBeVisible();
 });
 
-test('robots.txt points to the sitemap', async ({ request }) => {
-  const res = await request.get('/robots.txt');
-  expect(await res.text()).toContain('Sitemap:');
+test('testimonials section follows PUBLIC_SHOW_TESTIMONIALS', async ({ page }) => {
+  await gotoHome(page);
+  if (testimonialsOn) {
+    await expect(page.locator('#stories')).toBeVisible();
+    await expect(page.locator('#stories')).toContainText('Illustrative client stories');
+    await expect(page.locator('#stories span', { hasText: /^Sample$/ })).toHaveCount(testimonials.length);
+  } else {
+    await expect(page.locator('#stories')).toHaveCount(0);
+    await expect(page.locator('body')).not.toContainText('Illustrative client stories');
+  }
+});
+
+test('indexing gate: real domain indexes; unset or vercel.app is noindex, Disallow, no sitemap', async ({ page, request }) => {
+  await gotoHome(page);
+  const robotsTxt = await (await request.get('/robots.txt')).text();
+  const sitemap = await request.get('/sitemap-index.xml');
+  if (gateOpen) {
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index,follow');
+    expect(robotsTxt).toContain('Sitemap:');
+    expect(robotsTxt).not.toContain('Disallow: /');
+    expect(sitemap.status()).toBe(200);
+  } else {
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
+    expect(robotsTxt).toContain('Disallow: /');
+    expect(robotsTxt).not.toContain('Sitemap:');
+    expect(sitemap.status()).toBe(404);
+  }
+});
+
+test('accessibility: 404 page', async ({ page }) => {
+  await page.goto('/does-not-exist');
+  await expect(page.locator('h1')).toBeVisible();
+  await expectNoSeriousA11y(page);
+});
+
+test('accessibility: consultation form error state (empty submit)', async ({ page }) => {
+  await gotoHome(page);
+  await page.locator('#consult').scrollIntoViewIfNeeded();
+  await page.click('#consult-form [data-next]');
+  await expect(page.locator('#e-name')).toBeVisible();
+  await page.evaluate(() => document.getElementById('consult')!.scrollIntoView({ block: 'center' }));
+  await page.waitForFunction(() => document.getAnimations().every((an) => an.playState !== 'running' || an.effect?.getTiming().iterations === Infinity));
+  await expectNoSeriousA11y(page);
 });

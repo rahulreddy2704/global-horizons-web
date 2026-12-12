@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
@@ -13,8 +14,15 @@ import Testimonials from '../components/Testimonials.astro';
 import Faq from '../components/Faq.astro';
 import Consult from '../components/Consult.astro';
 import Footer from '../components/Footer.astro';
+import { showTestimonials } from '../data/site';
+import { photo } from '../lib/images';
+
+// Preload the hero at the exact URLs and widths the Hero component renders (LCP).
+const heroPhoto = photo('hero-horizon.jpg');
+// quality must match Hero.astro exactly, or the preload URL differs from the one the hero requests.
+const heroImg = await getImage({ src: heroPhoto.src, widths: [800, 1200, 1600, 2400], sizes: '100vw', quality: 50 });
 ---
-<Base>
+<Base preload={{ href: heroImg.src, imagesrcset: heroImg.srcSet.attribute, imagesizes: '100vw' }}>
   <Nav />
   <main>
     <Hero />
@@ -25,7 +33,7 @@ import Footer from '../components/Footer.astro';
     <PathwayFinder />
     <Checklist />
     <Process />
-    <Testimonials />
+    {showTestimonials && <Testimonials />}
     <Faq />
     <Consult />
   </main>

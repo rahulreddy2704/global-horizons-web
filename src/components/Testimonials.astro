@@ -1,8 +1,8 @@
 ---
 // 007 • Client stories. Manual carousel (prev/next only, no autoplay). Cards are shown only as illustrative samples.
-// The "Illustrative client stories" label is always visible. Per-card "Sample" tags appear when showTestimonials is true.
+// Only rendered when showTestimonials is true (see index.astro). Every card carries a "Sample" tag.
 import Eyebrow from './Eyebrow.astro';
-import { showTestimonials, testimonials, testimonialsLabel } from '../data/site';
+import { testimonials, testimonialsLabel } from '../data/site';
 const count = testimonials.length;
 ---
 <section id="stories" aria-labelledby="stories-title" class="mx-auto max-w-6xl px-6 py-28 md:py-36">
@@ -20,9 +20,7 @@ const count = testimonials.length;
         <li class="w-[85vw] max-w-md shrink-0 snap-start md:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]">
           <div role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`} class="h-full">
           <figure class="flex h-full flex-col rounded-card bg-mist p-8">
-            {showTestimonials && (
-              <span class="self-start rounded-full bg-navy px-3 py-1 text-sm font-semibold text-paper">Sample</span>
-            )}
+            <span class="self-start rounded-full bg-navy px-3 py-1 text-sm font-semibold text-paper">Sample</span>
             <blockquote class="mt-4 font-display text-3xl leading-snug text-navy">“{t.quote}”</blockquote>
             <figcaption class="mt-auto pt-8 text-sm text-slate">
               <span class="font-semibold text-navy">{t.name}</span> · {t.role}

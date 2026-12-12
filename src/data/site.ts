@@ -134,8 +134,14 @@ export const testimonials = [
   { quote: 'Practical advice on reshaping my CV for European employers. No false promises.', name: 'Illustrative client', role: 'Software engineer' },
 ]; // illustrative, not real reviews
 export const testimonialsLabel = 'Illustrative client stories';
-// When true, every testimonial card shows a visible "Sample" tag. The section label above always stays.
-export const showTestimonials = false;
+// Section switch. Off by default: the section is not rendered at all.
+// Set PUBLIC_SHOW_TESTIMONIALS=true at build time to show it; every card then carries a "Sample" tag.
+export const showTestimonials = (import.meta.env?.PUBLIC_SHOW_TESTIMONIALS ?? 'false') === 'true';
+
+// Indexing gate. No real domain (unset, or *.vercel.app) means noindex, no sitemap and robots Disallow.
+// Keep this rule identical to astro.config.mjs.
+export const siteUrl = import.meta.env?.PUBLIC_SITE_URL || '';
+export const indexable = siteUrl !== '' && !siteUrl.includes('vercel.app');
 
 export const faqs = [
   { q: 'Can you guarantee my visa or admission?', a: 'No one can. Decisions are made by universities, employers and immigration authorities. We help you understand requirements and prepare a complete, honest application.' },

@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css';
-import { brand } from '../data/site';
+import { brand, indexable } from '../data/site';
 
-interface Props { title?: string; description?: string; }
-const { title = brand.seoTitle, description = brand.seoDescription } = Astro.props;
+interface Props { title?: string; description?: string; preload?: { href: string; imagesrcset?: string; imagesizes?: string }; }
+const { title = brand.seoTitle, description = brand.seoDescription, preload } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.jpg', Astro.site);
 // Concept business: the structured data says so in its description and disambiguation fields.
@@ -32,6 +32,10 @@ const jsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {indexable
+      ? <meta name="robots" content="index,follow" />
+      : <meta name="robots" content="noindex,nofollow" />}
+    {preload && <link rel="preload" as="image" href={preload.href} imagesrcset={preload.imagesrcset} imagesizes={preload.imagesizes} fetchpriority="high" />}
     <meta name="theme-color" content="#fbfaf7" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={brand.name} />
