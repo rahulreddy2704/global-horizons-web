@@ -7,19 +7,19 @@ import { photo } from '../lib/images';
 const img = photo('hero-horizon.jpg');
 ---
 <section id="top" aria-labelledby="hero-title" class="relative isolate flex min-h-[92svh] flex-col overflow-hidden bg-navy-deep text-paper">
-  <Image src={img.src} alt={img.alt} loading="eager" fetchpriority="high" sizes="100vw" widths={[800, 1200, 1600, 2400]} class="absolute inset-0 -z-20 size-full object-cover opacity-50" />
+  <Image src={img.src} alt={img.alt} loading="eager" fetchpriority="high" sizes="100vw" widths={[800, 1200, 1600, 2400]} quality={50} class="absolute inset-0 -z-20 size-full object-cover opacity-50" />
   <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/60 via-navy/70 to-navy-deep"></div>
 
   <!-- Signature route arc: a dotted line that draws in, between two points. -->
   <svg aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-[18%] -z-10 hidden h-auto w-full md:block" viewBox="0 0 1200 300" fill="none">
     <defs>
       <mask id="route-draw" maskUnits="userSpaceOnUse">
-        <path pathLength="1" d="M120 240 C 380 20, 820 20, 1080 200" stroke="#fff" stroke-width="40" stroke-dasharray="1" stroke-dashoffset="1" class="route-draw" />
+        <path pathLength="1" d="M700 170 C 820 -20, 1000 -20, 1150 110" stroke="#fff" stroke-width="40" stroke-dasharray="1" stroke-dashoffset="1" class="route-draw" />
       </mask>
     </defs>
-    <path d="M120 240 C 380 20, 820 20, 1080 200" stroke="#d9b77e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.6 9" mask="url(#route-draw)" />
-    <circle cx="120" cy="240" r="6" fill="#d9b77e" />
-    <circle cx="1080" cy="200" r="6" stroke="#d9b77e" stroke-width="2" fill="none" />
+    <path d="M700 170 C 820 -20, 1000 -20, 1150 110" stroke="#d9b77e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.6 9" mask="url(#route-draw)" />
+    <circle cx="700" cy="170" r="6" fill="#d9b77e" />
+    <circle cx="1150" cy="110" r="6" stroke="#d9b77e" stroke-width="2" fill="none" />
   </svg>
 
   <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-6 pb-14 pt-36 md:pb-24">

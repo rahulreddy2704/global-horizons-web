@@ -21,7 +21,8 @@ if (!reduce) {
 
   gsap.utils.toArray<HTMLElement>('[data-reveal-words]').forEach((el) => {
     const words = el.querySelectorAll<HTMLElement>('.word');
-    gsap.fromTo(words, { opacity: 0.15 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+    // Start at 0.55, not lower: navy at 0.55 on paper is about 3.2:1, the AA minimum for large headline text.
+    gsap.fromTo(words, { opacity: 0.55 }, { opacity: 1, immediateRender: false, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
   });
 
   // Counters animate only when they start below the fold. Anything visible on first paint keeps its

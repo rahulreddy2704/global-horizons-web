@@ -27,7 +27,7 @@ const spans: Record<string, string> = {
         <article class:list={['group flex flex-col overflow-hidden rounded-card bg-mist', spans[s.key]]} data-service={s.key}>
           {img && (
             <div class="overflow-hidden">
-              <Image src={img.src} alt={img.alt} loading="lazy" sizes="(min-width: 768px) 50vw, 100vw" class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
+              <Image src={img.src} alt={img.alt} loading="lazy" widths={[480, 800, 1200]} sizes="(min-width: 768px) 50vw, 100vw" class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
             </div>
           )}
           <div class="flex flex-1 flex-col gap-4 p-7 md:p-8">
@@ -51,7 +51,7 @@ const spans: Record<string, string> = {
                 </li>
               ))}
             </ul>
-            <a href="#consult" data-ask={s.key} data-title={s.title} class="mt-auto inline-flex w-fit items-center gap-2 pt-4 font-semibold text-teal underline-offset-4 hover:underline">
+            <a href="#consult" data-ask={s.key} data-title={s.title} class="mt-auto inline-flex min-h-11 w-fit items-center gap-2 pt-4 font-semibold text-teal underline-offset-4 hover:underline">
               Ask about this<span class="sr-only"> ({s.title})</span>
               <span aria-hidden="true">→</span>
             </a>

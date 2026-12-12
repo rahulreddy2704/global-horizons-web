@@ -14,9 +14,9 @@ const hasCount = consult.steps.length;
 const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-card border-2 border-navy/15 bg-paper px-4 py-3 transition hover:border-navy/40 has-[:checked]:border-navy has-[:checked]:bg-mist has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-teal';
 ---
 <section id="consult" aria-labelledby="consult-title" class="mx-auto max-w-6xl px-6 py-28 md:py-36">
-  <div class="overflow-hidden rounded-panel bg-navy text-paper">
+  <div class="overflow-hidden rounded-panel text-paper">
     <div class="grid lg:grid-cols-12">
-      <div class="p-8 md:p-12 lg:col-span-5">
+      <div class="bg-navy p-8 md:p-12 lg:col-span-5">
         <Eyebrow number="009" label={consult.eyebrow} tone="dark" />
         <h2 id="consult-title" class="mt-6 text-5xl md:text-6xl">Let’s plan <em class="italic text-sand">your next step.</em></h2>
         <p class="mt-5 text-paper/80">{consult.lead}</p>
@@ -24,23 +24,23 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-card bor
         <dl class="mt-10 space-y-6">
           <div>
             <dt class="text-sm text-sand">Phone</dt>
-            <dd class="mt-1 text-lg"><a href={`tel:${tel}`} class="underline-offset-4 hover:underline">{contact.phone}</a></dd>
+            <dd class="mt-1 text-lg"><a href={`tel:${tel}`} class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{contact.phone}</a></dd>
           </div>
           <div>
             <dt class="text-sm text-sand">WhatsApp</dt>
             <dd class="mt-1 text-lg">
-              <a href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappText)}`} target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:underline">Message us on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+              <a href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappText)}`} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Message us on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
             </dd>
           </div>
           <div>
             <dt class="text-sm text-sand">Email</dt>
-            <dd class="mt-1 text-lg"><a href={`mailto:${contact.email}`} class="break-all underline-offset-4 hover:underline">{contact.email}</a></dd>
+            <dd class="mt-1 text-lg"><a href={`mailto:${contact.email}`} class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{contact.email}</a></dd>
           </div>
           <div>
             <dt class="text-sm text-sand">Office</dt>
             <dd class="mt-1 text-lg">
               {contact.address.map((line) => <span class="block">{line}</span>)}
-              <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" class="mt-2 inline-block text-base underline-offset-4 hover:underline">View on map<span class="sr-only"> (opens in a new tab)</span></a>
+              <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex min-h-11 items-center text-base underline-offset-4 hover:underline">View on map<span class="sr-only"> (opens in a new tab)</span></a>
             </dd>
           </div>
           <div>
@@ -52,7 +52,7 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-card bor
 
       <div class="bg-paper p-6 text-navy md:p-12 lg:col-span-7">
         <div class="overflow-hidden rounded-card">
-          <Image src={img.src} alt={img.alt} loading="lazy" sizes="(min-width: 1024px) 40vw, 100vw" class="aspect-[16/7] w-full object-cover" />
+          <Image src={img.src} alt={img.alt} loading="lazy" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 40vw, 100vw" class="aspect-[16/7] w-full object-cover" />
         </div>
 
         <div id="consult-flow" class="mt-8">

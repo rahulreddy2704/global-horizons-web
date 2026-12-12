@@ -16,7 +16,7 @@ import { checklistNote, checklistUi, checklists } from '../data/site';
     <div class="md:col-span-7">
       <div role="tablist" aria-label="Checklist by goal" class="flex flex-wrap gap-2 rounded-full bg-mist p-1.5">
         {checklists.map((c, i) => (
-          <button type="button" role="tab" id={`tab-${c.key}`} aria-controls={`panel-${c.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab class="rounded-full px-5 py-2.5 text-sm font-semibold text-navy transition aria-selected:bg-navy aria-selected:text-paper">
+          <button type="button" role="tab" id={`tab-${c.key}`} aria-controls={`panel-${c.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab class="inline-flex min-h-11 items-center rounded-full px-5 py-2.5 text-sm font-semibold text-navy transition aria-selected:bg-navy aria-selected:text-paper">
             {c.tab}
           </button>
         ))}
@@ -26,7 +26,7 @@ import { checklistNote, checklistUi, checklists } from '../data/site';
         <div role="tabpanel" id={`panel-${c.key}`} aria-labelledby={`tab-${c.key}`} tabindex="0" hidden={i !== 0} data-panel class="mt-6 rounded-panel bg-paper p-6 ring-1 ring-navy/10 md:p-8">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <p class="text-sm font-semibold text-navy" data-progress aria-live="polite">{checklistUi.progress(0, c.items.length)}</p>
-            <button type="button" data-copy class="rounded-full border-2 border-navy/20 px-4 py-2 text-sm font-semibold text-navy transition hover:border-navy">{checklistUi.copy}</button>
+            <button type="button" data-copy class="inline-flex min-h-11 items-center rounded-full border-2 border-navy/20 px-4 py-2 text-sm font-semibold text-navy transition hover:border-navy">{checklistUi.copy}</button>
           </div>
           <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-mist" aria-hidden="true">
             <div data-bar class="h-full w-0 rounded-full bg-teal transition-[width] duration-300 motion-reduce:transition-none"></div>

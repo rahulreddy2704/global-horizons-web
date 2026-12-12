@@ -24,7 +24,7 @@ const words = statement.split(' ');
     </div>
     <figure class="md:col-span-5">
       <div class="overflow-hidden rounded-panel">
-        <Image src={img.src} alt={img.alt} loading="lazy" sizes="(min-width: 768px) 40vw, 100vw" class="aspect-[4/5] w-full object-cover" />
+        <Image src={img.src} alt={img.alt} loading="lazy" widths={[480, 720, 960]} sizes="(min-width: 768px) 40vw, 100vw" class="aspect-[4/5] w-full object-cover" />
       </div>
     </figure>
   </div>

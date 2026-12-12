@@ -10,7 +10,7 @@ import { faqs } from '../data/site';
   <div class="mt-12 divide-y divide-navy/15 border-y border-navy/15">
     {faqs.map((f, i) => (
       <details name="faq" class="group py-6">
-        <summary class="flex cursor-pointer list-none items-start justify-between gap-6 rounded-lg text-left text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">
+        <summary class="flex min-h-11 cursor-pointer list-none items-start justify-between gap-6 rounded-lg text-left text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">
           <span class="flex gap-4">
             <span class="pt-1 text-sm tabular-nums text-slate">{String(i + 1).padStart(2, '0')}</span>
             <span>{f.q}</span>
