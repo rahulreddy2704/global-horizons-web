@@ -1,0 +1,50 @@
+---
+// Full-bleed hero. The hero photo is the only eager, high-priority image on the page.
+import { Image } from 'astro:assets';
+import { hero } from '../data/site';
+import { photo } from '../lib/images';
+
+const img = photo('hero-horizon.jpg');
+---
+<section id="top" aria-labelledby="hero-title" class="relative isolate flex min-h-[92svh] flex-col overflow-hidden bg-navy-deep text-paper">
+  <Image src={img.src} alt={img.alt} loading="eager" fetchpriority="high" sizes="100vw" widths={[800, 1200, 1600, 2400]} quality={50} class="absolute inset-0 -z-20 size-full object-cover opacity-50" />
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/60 via-navy/70 to-navy-deep"></div>
+
+  <!-- Signature route arc: a dotted line that draws in, between two points. -->
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-[18%] -z-10 hidden h-auto w-full md:block" viewBox="0 0 1200 300" fill="none">
+    <defs>
+      <mask id="route-draw" maskUnits="userSpaceOnUse">
+        <path pathLength="1" d="M700 170 C 820 -20, 1000 -20, 1150 110" stroke="#fff" stroke-width="40" stroke-dasharray="1" stroke-dashoffset="1" class="route-draw" />
+      </mask>
+    </defs>
+    <path d="M700 170 C 820 -20, 1000 -20, 1150 110" stroke="#d9b77e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.6 9" mask="url(#route-draw)" />
+    <circle cx="700" cy="170" r="6" fill="#d9b77e" />
+    <circle cx="1150" cy="110" r="6" stroke="#d9b77e" stroke-width="2" fill="none" />
+  </svg>
+
+  <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-6 pb-14 pt-36 md:pb-24">
+    <span class="animate-rise self-start rounded-full border border-sand/40 px-3.5 py-1.5 text-sm text-sand" style="animation-delay: 0.05s">{hero.badge}</span>
+    <p class="animate-rise mt-8 text-sm font-semibold uppercase tracking-[0.12em] text-sand" style="animation-delay: 0.15s">{hero.eyebrow}</p>
+    <h1 id="hero-title" class="mt-5 max-w-4xl text-[clamp(3rem,8vw,6.5rem)] leading-[0.95]">
+      <span class="animate-rise block" style="animation-delay: 0.25s">{hero.title[0]}</span>
+      <em class="animate-rise block italic text-sand" style="animation-delay: 0.4s">{hero.title[1]}</em>
+    </h1>
+    <p class="animate-rise mt-7 max-w-xl text-lg text-paper/85" style="animation-delay: 0.55s">{hero.body}</p>
+    <div class="animate-rise mt-10 flex flex-wrap gap-3" style="animation-delay: 0.7s">
+      <a href={hero.primaryCta.href} class="rounded-full bg-sand px-7 py-4 font-semibold text-navy-deep transition hover:bg-paper">{hero.primaryCta.label}</a>
+      <a href={hero.secondaryCta.href} class="rounded-full border border-paper/40 px-7 py-4 font-semibold text-paper transition hover:border-sand hover:text-sand">{hero.secondaryCta.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .route-draw {
+    animation: draw 3.2s var(--ease-out-expo) 0.9s forwards;
+  }
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .route-draw { animation: none; stroke-dashoffset: 0; }
+  }
+</style>

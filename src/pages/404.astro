@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base title="Page not found | Global Horizons" description="This page could not be found on the Global Horizons concept website.">
+  <Nav base="/" />
+  <main id="top" class="mx-auto flex min-h-[80svh] max-w-3xl flex-col justify-center px-6 pb-24 pt-40 text-center">
+    <p class="font-display text-[clamp(6rem,20vw,12rem)] leading-none text-sand-dark" aria-hidden="true">404</p>
+    <h1 class="mt-4 text-5xl md:text-6xl">This route <em class="italic text-sand-dark">ends here.</em></h1>
+    <p class="mx-auto mt-6 max-w-md text-lg text-slate">The page you were looking for does not exist or has moved. Let’s get you back on the map.</p>
+    <div class="mt-10 flex flex-wrap justify-center gap-3">
+      <a href="/" class="rounded-full bg-navy px-7 py-3.5 font-semibold text-paper transition hover:bg-navy-deep">Back to home</a>
+      <a href="/#finder" class="rounded-full border-2 border-navy/20 px-7 py-3.5 font-semibold text-navy transition hover:border-navy">Find your pathway</a>
+    </div>
+  </main>
+  <Footer base="/" />
+</Base>

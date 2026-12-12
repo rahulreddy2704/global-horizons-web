@@ -1,0 +1,51 @@
+---
+// 003 • Destinations. Six boarding-pass cards: perforated divider, region code, pathway chips.
+// Each card links to the country's official site in a new tab. Horizontal snap scroll on small screens.
+import { Image } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import { destinationNote, destinations } from '../data/site';
+import { photo } from '../lib/images';
+---
+<section id="destinations" aria-labelledby="dest-title" class="mx-auto max-w-6xl px-6 py-28 md:py-36">
+  <Eyebrow number="003" label="Destinations" />
+  <h2 id="dest-title" class="mt-6 max-w-2xl text-5xl md:text-6xl">
+    Six places, <em class="italic text-sand-dark">six different routes.</em>
+  </h2>
+
+  <ul tabindex="0" aria-label="Destinations (scroll sideways on small screens)" class="-mx-6 mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-6 px-6 pb-6 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
+    {destinations.map((d) => {
+      const img = photo(d.image);
+      return (
+        <li class="w-[82vw] max-w-sm shrink-0 snap-start md:w-auto md:max-w-none">
+          <article class="group flex h-full flex-col overflow-hidden rounded-card bg-mist ring-1 ring-navy/10">
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <Image src={img.src} alt={img.alt} loading="lazy" widths={[480, 800]} sizes="(min-width: 768px) 33vw, 82vw" class="size-full object-cover transition duration-[1400ms] ease-out group-hover:scale-105 motion-reduce:transition-none" />
+              <span class="absolute left-4 top-4 rounded-full bg-paper/95 px-3 py-1 text-sm font-semibold tabular-nums text-navy">{d.code}</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 class="text-4xl">{d.name}</h3>
+                <p class="shrink-0 text-sm text-slate">{d.region}</p>
+              </div>
+              <p class="mt-3 text-slate">{d.note}</p>
+              <ul class="mb-5 mt-5 flex flex-wrap gap-2" aria-label="Pathways">
+                {d.paths.map((p) => (
+                  <li class="rounded-full border border-navy/20 bg-paper px-3 py-1 text-sm text-navy">{p}</li>
+                ))}
+              </ul>
+              <div class="relative -mx-6 mt-auto border-t-2 border-dashed border-navy/20 px-6 pb-6 pt-5">
+                <span aria-hidden="true" class="absolute -left-3 -top-3.5 size-6 rounded-full bg-paper"></span>
+                <span aria-hidden="true" class="absolute -right-3 -top-3.5 size-6 rounded-full bg-paper"></span>
+                <a href={d.official} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 font-semibold text-teal underline-offset-4 hover:underline">
+                  Official info <span aria-hidden="true">↗</span>
+                  <span class="sr-only">for {d.name} (opens the official site in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="mt-8 text-sm text-slate">{destinationNote}</p>
+</section>

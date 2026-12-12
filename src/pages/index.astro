@@ -1,15 +1,41 @@
 ---
-// STARTER PAGE: proves the stack works (tokens, fonts, motion, data).
-// Claude Code replaces this with the real sections, one component per section in src/components/.
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { brand, hero, statement } from '../data/site';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Ribbon from '../components/Ribbon.astro';
+import Statement from '../components/Statement.astro';
+import Services from '../components/Services.astro';
+import Destinations from '../components/Destinations.astro';
+import PathwayFinder from '../components/PathwayFinder.astro';
+import Checklist from '../components/Checklist.astro';
+import Process from '../components/Process.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
+import Consult from '../components/Consult.astro';
+import Footer from '../components/Footer.astro';
+import { showTestimonials } from '../data/site';
+import { photo } from '../lib/images';
+
+// Preload the hero at the exact URLs and widths the Hero component renders (LCP).
+const heroPhoto = photo('hero-horizon.jpg');
+// quality must match Hero.astro exactly, or the preload URL differs from the one the hero requests.
+const heroImg = await getImage({ src: heroPhoto.src, widths: [800, 1200, 1600, 2400], sizes: '100vw', quality: 50 });
 ---
-<Base>
-  <main class="mx-auto max-w-6xl px-6 py-24">
-    <p class="text-xs font-semibold tracking-[0.2em] uppercase text-sand-dark">000 • {hero.eyebrow}</p>
-    <h1 class="mt-6 text-6xl md:text-8xl">{hero.title[0]}<br /><em class="text-sand-dark">{hero.title[1]}</em></h1>
-    <p class="mt-6 max-w-xl text-lg text-slate">{hero.body}</p>
-    <p data-reveal-words class="mt-40 font-display text-3xl md:text-5xl leading-tight">{statement}</p>
-    <p data-reveal class="mt-24 text-sm text-slate">{brand.conceptNote}</p>
+<Base preload={{ href: heroImg.src, imagesrcset: heroImg.srcSet.attribute, imagesizes: '100vw' }}>
+  <Nav />
+  <main>
+    <Hero />
+    <Ribbon />
+    <Statement />
+    <Services />
+    <Destinations />
+    <PathwayFinder />
+    <Checklist />
+    <Process />
+    {showTestimonials && <Testimonials />}
+    <Faq />
+    <Consult />
   </main>
+  <Footer />
 </Base>
