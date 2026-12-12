@@ -28,8 +28,10 @@ export const nav = [
   { label: 'Process', href: '#process' },
   { label: 'FAQ', href: '#faq' },
 ];
+export const navCta = { label: 'Free consultation', href: '#consult' };
 
 export const hero = {
+  badge: 'Concept website by Smanv Info Tech',
   eyebrow: 'Think global. Go further.',
   title: ['Your next chapter', 'starts beyond borders.'],
   body: 'Clear, honest guidance for studying, working, visiting or expanding abroad, from your first question to a plan you can act on.',
@@ -46,22 +48,24 @@ export const stats = [
   { value: 48, suffix: 'h', label: 'To your first consultation' },
   { value: 6, suffix: '', label: 'Destinations we guide on' },
   { value: 1, suffix: ':1', label: 'A dedicated advisor for every client' },
-]; // illustrative
+];
+export const statsNote = 'Figures are illustrative.';
 
 export const services = [
-  { key: 'study', number: '01', label: 'Education', title: 'Study abroad', body: 'Shortlist courses and universities, understand entry requirements, and plan applications, statements of purpose and timelines.', points: ['Course & university shortlisting', 'Application & SOP guidance', 'Student visa document readiness'] },
-  { key: 'careers', number: '02', label: 'Careers', title: 'Overseas careers', body: 'Make your profile ready for international job markets: CV format, credential evaluation, and country-specific work-route research.', points: ['International CV & LinkedIn review', 'Work-route research by country', 'Interview preparation'] },
-  { key: 'visit', number: '03', label: 'Visit', title: 'Visitor guidance', body: 'Get organised for tourist and family visits: documents, itineraries and a clear checklist before you apply.', points: ['Document checklists', 'Itinerary & financial-proof planning', 'Appointment preparation'] },
-  { key: 'business', number: '04', label: 'Business', title: 'Global business', body: 'Early-stage guidance on exploring a new market: research, business-visit preparation and introductions to qualified local advisors.', points: ['Market-entry research', 'Business-visit preparation', 'Referral to local legal & tax advisors'] },
+  { key: 'study', number: '01', label: 'Education', title: 'Study abroad', image: 'service-study.jpg', body: 'Shortlist courses and universities, understand entry requirements, and plan applications, statements of purpose and timelines.', points: ['Course & university shortlisting', 'Application & SOP guidance', 'Student visa document readiness'] },
+  { key: 'careers', number: '02', label: 'Careers', title: 'Overseas careers', image: 'service-careers.jpg', body: 'Make your profile ready for international job markets: CV format, credential evaluation, and country-specific work-route research. This is guidance only, not job placement.', points: ['International CV & LinkedIn review', 'Work-route research by country', 'Interview preparation'] },
+  { key: 'visit', number: '03', label: 'Visit', title: 'Visitor guidance', image: 'service-visit.jpg', body: 'Get organised for tourist and family visits: documents, itineraries and a clear checklist before you apply.', points: ['Document checklists', 'Itinerary & financial-proof planning', 'Appointment preparation'] },
+  { key: 'business', number: '04', label: 'Business', title: 'Global business', image: null, body: 'Early-stage guidance on exploring a new market: research, business-visit preparation and introductions to qualified local advisors.', points: ['Market-entry research', 'Business-visit preparation', 'Referral to local legal & tax advisors'] },
 ];
+export const servicesCta = { title: 'Not sure which service fits?', body: 'Answer three quick questions in the pathway finder and we will suggest a starting point.', label: 'Open the pathway finder', href: '#finder' };
 
 export const destinations = [
-  { name: 'Canada', region: 'North America', image: 'dest-canada.jpg', paths: ['Study', 'Work', 'Visit'], note: 'Popular for colleges and universities with co-op options.', official: 'https://www.canada.ca/en/immigration-refugees-citizenship.html' },
-  { name: 'United Kingdom', region: 'Europe', image: 'dest-uk.jpg', paths: ['Study', 'Work', 'Visit'], note: 'One-year master’s programmes and historic universities.', official: 'https://www.gov.uk/browse/visas-immigration' },
-  { name: 'Australia', region: 'Oceania', image: 'dest-australia.jpg', paths: ['Study', 'Work', 'Visit'], note: 'Strong vocational and university pathways in a relaxed lifestyle.', official: 'https://immi.homeaffairs.gov.au/' },
-  { name: 'United States', region: 'North America', image: 'dest-usa.jpg', paths: ['Study', 'Business', 'Visit'], note: 'The widest choice of universities and specialisations.', official: 'https://travel.state.gov/content/travel/en/us-visas.html' },
-  { name: 'Germany', region: 'Europe', image: 'dest-germany.jpg', paths: ['Study', 'Work'], note: 'Public universities and a growing demand for skilled professionals.', official: 'https://www.make-it-in-germany.com/en/' },
-  { name: 'Ireland', region: 'Europe', image: 'dest-ireland.jpg', paths: ['Study', 'Work', 'Visit'], note: 'An English-speaking tech and pharma hub in the EU.', official: 'https://www.irishimmigration.ie/' },
+  { name: 'Canada', code: 'CAN', region: 'North America', image: 'dest-canada.jpg', paths: ['Study', 'Work', 'Visit'], note: 'Popular for colleges and universities with co-op options.', official: 'https://www.canada.ca/en/immigration-refugees-citizenship.html' },
+  { name: 'United Kingdom', code: 'GBR', region: 'Europe', image: 'dest-uk.jpg', paths: ['Study', 'Work', 'Visit'], note: 'One-year master’s programmes and historic universities.', official: 'https://www.gov.uk/browse/visas-immigration' },
+  { name: 'Australia', code: 'AUS', region: 'Oceania', image: 'dest-australia.jpg', paths: ['Study', 'Work', 'Visit'], note: 'Strong vocational and university pathways in a relaxed lifestyle.', official: 'https://immi.homeaffairs.gov.au/' },
+  { name: 'United States', code: 'USA', region: 'North America', image: 'dest-usa.jpg', paths: ['Study', 'Business', 'Visit'], note: 'The widest choice of universities and specialisations.', official: 'https://travel.state.gov/content/travel/en/us-visas.html' },
+  { name: 'Germany', code: 'DEU', region: 'Europe', image: 'dest-germany.jpg', paths: ['Study', 'Work'], note: 'Public universities and a growing demand for skilled professionals.', official: 'https://www.make-it-in-germany.com/en/' },
+  { name: 'Ireland', code: 'IRL', region: 'Europe', image: 'dest-ireland.jpg', paths: ['Study', 'Work', 'Visit'], note: 'An English-speaking tech and pharma hub in the EU.', official: 'https://www.irishimmigration.ie/' },
 ];
 
 export const destinationNote = 'Rules, fees and timelines change often. Always confirm current requirements on the official government site linked on each card.';
@@ -86,6 +90,11 @@ export const finder = {
     year: 'A comfortable window to research, prepare documents and apply without rushing.',
     later: 'Plenty of time. Use it to strengthen your profile, test scores or savings.',
   },
+  resultTitle: 'Your suggested starting point',
+  bookLabel: 'Book this consultation',
+  restartLabel: 'Start again',
+  next: 'Next',
+  back: 'Back',
 };
 
 // Generic preparation checklists. Not legal advice; exact documents depend on the country and visa type.
@@ -109,18 +118,54 @@ export const testimonials = [
   { quote: 'The document checklist was so clear my parents could follow it too.', name: 'Illustrative client', role: 'Visitor visa applicant' },
   { quote: 'Practical advice on reshaping my CV for European employers. No false promises.', name: 'Illustrative client', role: 'Software engineer' },
 ]; // illustrative, not real reviews
+export const testimonialsLabel = 'Illustrative client stories';
 
 export const faqs = [
   { q: 'Can you guarantee my visa or admission?', a: 'No one can. Decisions are made by universities, employers and immigration authorities. We help you understand requirements and prepare a complete, honest application.' },
   { q: 'Do you place people in jobs abroad?', a: 'No. Our careers service is guidance only: profile preparation, research and interview practice. In India, recruitment for overseas jobs requires a government licence, so check any agency offering placements.' },
-  { q: 'Is the first consultation free?', a: 'Yes, the first 30-minute discovery call is free. Any paid service is quoted in writing before we start.' },
+  { q: 'Is the first consultation free?', a: 'Illustrative: in this concept site the first 30-minute discovery call is free. Any paid service would be quoted in writing before we start.' },
   { q: 'Can we meet online?', a: 'Yes. Video consultations work just as well as office visits.' },
   { q: 'Where do your requirements come from?', a: 'We work from official government and university sources and link to them so you can check for yourself.' },
 ];
 
 export const consult = {
+  eyebrow: 'Book a consultation',
+  lead: 'Tell us where you are heading. We reply with honest next steps, not a sales pitch.',
   steps: ['About you', 'Your plans', 'Contact'],
+  stepIntro: ['Start with how we can reach you.', 'Tell us what you have in mind. Every field is optional except the first question.', 'Choose how you would like to talk and confirm consent.'],
+  labels: {
+    name: 'Full name',
+    email: 'Email address',
+    phone: 'Mobile or WhatsApp number',
+    interest: 'What do you need help with?',
+    destination: 'Where are you considering?',
+    timeline: 'When would you like to go?',
+    message: 'Anything we should know? (optional)',
+    mode: 'Preferred way to talk',
+    consent: 'I agree that Global Horizons may contact me about this enquiry.',
+  },
+  placeholders: { name: 'Your full name', email: 'you@example.com', phone: '+91 98765 43210', message: 'Destination, background, budget or questions' },
   interests: ['Study abroad', 'Overseas careers', 'Visitor guidance', 'Global business', 'Not sure yet'],
+  interestByService: { study: 'Study abroad', careers: 'Overseas careers', visit: 'Visitor guidance', business: 'Global business' } as Record<string, string>,
   destinations: ['Canada', 'United Kingdom', 'Australia', 'United States', 'Germany', 'Ireland', 'Undecided'],
+  timelines: ['Within 6 months', '6–12 months', 'More than a year', 'Not sure yet'],
   contactModes: ['Phone call', 'WhatsApp', 'Video call', 'Office visit'],
+  privacy: 'Your details are used only to reply to this enquiry.',
+  errors: {
+    required: 'Please fill in this field.',
+    email: 'Enter an email address like name@example.com.',
+    phone: 'Enter a phone number with at least 10 digits.',
+    mode: 'Choose how you would like us to contact you.',
+    consent: 'Please tick the box so we can reply to your enquiry.',
+  },
+  back: 'Back',
+  next: 'Next',
+  submit: 'Send enquiry',
+  successTitle: 'Thank you. Your enquiry is ready.',
+  successBody: 'If a live form endpoint is connected, we will reply within 48 hours (illustrative). Otherwise your summary has opened in WhatsApp so you can send it.',
+};
+
+export const footer = {
+  links: [...nav, navCta],
+  builtBy: 'Website by Smanv Info Tech',
 };

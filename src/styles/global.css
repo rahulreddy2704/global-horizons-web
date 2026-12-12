@@ -31,6 +31,11 @@
   :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; }
 }
 
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.animate-rise { animation: rise 1.1s var(--ease-out-expo) both; }
+.animate-marquee { animation: marquee 28s linear infinite; }
+
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
