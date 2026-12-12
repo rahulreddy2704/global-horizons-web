@@ -1,0 +1,18 @@
+{
+  "_note": "Unsplash photos (free licence). 'source: draft' = from the original draft (known to work). 'source: added' = new pick, not yet checked; run `npm run images` and replace any that fail with a photo of the same subject.",
+  "images": [
+    { "file": "hero-horizon.jpg", "id": "1488646953014-85cb44e25828", "w": 2400, "source": "draft", "use": "Hero only", "alt": "Traveller planning a journey with a map" },
+    { "file": "dest-canada.jpg", "id": "1517935706615-2717063c2225", "w": 1200, "source": "draft", "use": "Destination: Canada", "alt": "Canadian city skyline" },
+    { "file": "dest-uk.jpg", "id": "1513635269975-59663e0ac1ad", "w": 1200, "source": "draft", "use": "Destination: United Kingdom", "alt": "London landmarks along the Thames" },
+    { "file": "dest-australia.jpg", "id": "1524293581917-878a6d017c71", "w": 1200, "source": "draft", "use": "Destination: Australia", "alt": "Sydney harbour" },
+    { "file": "dest-usa.jpg", "id": "1496442226666-8d4d0e62e6e9", "w": 1200, "source": "draft", "use": "Destination: United States", "alt": "New York City skyline" },
+
+    { "file": "dest-germany.jpg", "id": "1467269204594-9661b134dd2b", "w": 1200, "source": "added", "use": "Destination: Germany", "alt": "Historic German city architecture" },
+    { "file": "dest-ireland.jpg", "id": "1549918864-48ac978761a4", "w": 1200, "source": "added", "use": "Destination: Ireland", "alt": "Dublin street and river" },
+    { "file": "about-advisor.jpg", "id": "1521737604893-d14cc237f11d", "w": 1600, "source": "added", "use": "Statement / about section", "alt": "Advisors in a collaborative meeting" },
+    { "file": "service-study.jpg", "id": "1562774053-701939374585", "w": 1200, "source": "added", "use": "Services: study abroad", "alt": "Graduates celebrating" },
+    { "file": "service-careers.jpg", "id": "1522202176988-66273c2fd55f", "w": 1200, "source": "added", "use": "Services: overseas careers", "alt": "Young professionals working together" },
+    { "file": "service-visit.jpg", "id": "1436491865332-7a61a109cc05", "w": 1200, "source": "added", "use": "Services: visitor guidance", "alt": "Aeroplane wing above the clouds" },
+    { "file": "consult-desk.jpg", "id": "1454165804606-c3d57bc86b40", "w": 1600, "source": "added", "use": "Consultation form section", "alt": "Planning documents on a desk" }
+  ]
+}

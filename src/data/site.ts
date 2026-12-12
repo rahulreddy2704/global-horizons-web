@@ -1,0 +1,126 @@
+// All page content. EVERYTHING is illustrative concept content for a fictional brand.
+// Never promise visas, admissions or jobs. Requirements change: link to official sources instead of quoting numbers.
+
+export const brand = {
+  name: 'Global Horizons',
+  monogram: 'GH',
+  tagline: 'Overseas consultancy',
+  seoTitle: 'Global Horizons | Guidance for study, work and travel abroad',
+  seoDescription: 'Clear, personal guidance for studying, building a career, visiting or doing business abroad. A concept consultancy website by Smanv Info Tech.',
+  conceptNote: 'Concept website by Smanv Info Tech. Brand, figures and stories are illustrative. Not a real consultancy or legal/immigration service.',
+  agency: { name: 'Smanv Info Tech Private Limited', url: 'https://smanvit.com' },
+};
+
+export const contact = {
+  whatsapp: import.meta.env.PUBLIC_WHATSAPP_NUMBER || '910000000000',
+  whatsappText: 'Hello Global Horizons, I would like to book a consultation.',
+  phone: '+91 90000 00000',
+  email: 'hello@globalhorizons.example',
+  address: ['Office address placeholder', 'Ameerpet, Hyderabad', 'Telangana, India'],
+  hours: ['Monday – Saturday', '10:00 AM – 7:00 PM', 'Video consultations available'],
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ameerpet+Hyderabad',
+};
+
+export const nav = [
+  { label: 'Services', href: '#services' },
+  { label: 'Destinations', href: '#destinations' },
+  { label: 'Pathway finder', href: '#finder' },
+  { label: 'Process', href: '#process' },
+  { label: 'FAQ', href: '#faq' },
+];
+
+export const hero = {
+  eyebrow: 'Think global. Go further.',
+  title: ['Your next chapter', 'starts beyond borders.'],
+  body: 'Clear, honest guidance for studying, working, visiting or expanding abroad, from your first question to a plan you can act on.',
+  primaryCta: { label: 'Book a free consultation', href: '#consult' },
+  secondaryCta: { label: 'Find your pathway', href: '#finder' },
+};
+
+export const ribbon = ['Understand your goals', 'Build your pathway', 'Prepare with confidence', 'Move forward informed'];
+
+export const statement =
+  'Every international journey is different. We help you understand your real options, organise your next steps and make informed decisions with transparent, practical advice.';
+
+export const stats = [
+  { value: 48, suffix: 'h', label: 'To your first consultation' },
+  { value: 6, suffix: '', label: 'Destinations we guide on' },
+  { value: 1, suffix: ':1', label: 'A dedicated advisor for every client' },
+]; // illustrative
+
+export const services = [
+  { key: 'study', number: '01', label: 'Education', title: 'Study abroad', body: 'Shortlist courses and universities, understand entry requirements, and plan applications, statements of purpose and timelines.', points: ['Course & university shortlisting', 'Application & SOP guidance', 'Student visa document readiness'] },
+  { key: 'careers', number: '02', label: 'Careers', title: 'Overseas careers', body: 'Make your profile ready for international job markets: CV format, credential evaluation, and country-specific work-route research.', points: ['International CV & LinkedIn review', 'Work-route research by country', 'Interview preparation'] },
+  { key: 'visit', number: '03', label: 'Visit', title: 'Visitor guidance', body: 'Get organised for tourist and family visits: documents, itineraries and a clear checklist before you apply.', points: ['Document checklists', 'Itinerary & financial-proof planning', 'Appointment preparation'] },
+  { key: 'business', number: '04', label: 'Business', title: 'Global business', body: 'Early-stage guidance on exploring a new market: research, business-visit preparation and introductions to qualified local advisors.', points: ['Market-entry research', 'Business-visit preparation', 'Referral to local legal & tax advisors'] },
+];
+
+export const destinations = [
+  { name: 'Canada', region: 'North America', image: 'dest-canada.jpg', paths: ['Study', 'Work', 'Visit'], note: 'Popular for colleges and universities with co-op options.', official: 'https://www.canada.ca/en/immigration-refugees-citizenship.html' },
+  { name: 'United Kingdom', region: 'Europe', image: 'dest-uk.jpg', paths: ['Study', 'Work', 'Visit'], note: 'One-year master’s programmes and historic universities.', official: 'https://www.gov.uk/browse/visas-immigration' },
+  { name: 'Australia', region: 'Oceania', image: 'dest-australia.jpg', paths: ['Study', 'Work', 'Visit'], note: 'Strong vocational and university pathways in a relaxed lifestyle.', official: 'https://immi.homeaffairs.gov.au/' },
+  { name: 'United States', region: 'North America', image: 'dest-usa.jpg', paths: ['Study', 'Business', 'Visit'], note: 'The widest choice of universities and specialisations.', official: 'https://travel.state.gov/content/travel/en/us-visas.html' },
+  { name: 'Germany', region: 'Europe', image: 'dest-germany.jpg', paths: ['Study', 'Work'], note: 'Public universities and a growing demand for skilled professionals.', official: 'https://www.make-it-in-germany.com/en/' },
+  { name: 'Ireland', region: 'Europe', image: 'dest-ireland.jpg', paths: ['Study', 'Work', 'Visit'], note: 'An English-speaking tech and pharma hub in the EU.', official: 'https://www.irishimmigration.ie/' },
+];
+
+export const destinationNote = 'Rules, fees and timelines change often. Always confirm current requirements on the official government site linked on each card.';
+
+// Pathway finder: 3 questions → recommendation. Keys must match services[].key.
+export const finder = {
+  questions: [
+    { id: 'goal', label: 'What are you planning?', options: [
+      { value: 'study', label: 'Study abroad' }, { value: 'careers', label: 'Build a career abroad' }, { value: 'visit', label: 'Visit family or travel' }, { value: 'business', label: 'Expand a business' } ] },
+    { id: 'stage', label: 'Where are you right now?', options: [
+      { value: 'exploring', label: 'Just exploring' }, { value: 'shortlisting', label: 'Comparing options' }, { value: 'ready', label: 'Ready to apply' } ] },
+    { id: 'timeline', label: 'When do you want to go?', options: [
+      { value: 'soon', label: 'Within 6 months' }, { value: 'year', label: '6–12 months' }, { value: 'later', label: 'More than a year' } ] },
+  ],
+  advice: {
+    exploring: 'Start with a 30-minute discovery call to map your options and a realistic timeline.',
+    shortlisting: 'Book a comparison session: we line up two or three countries or courses side by side.',
+    ready: 'Book a document-readiness review so nothing is missing when you apply.',
+  },
+  timelineNote: {
+    soon: 'Your timeline is tight. Some intakes and appointments fill early, so it is worth starting this week.',
+    year: 'A comfortable window to research, prepare documents and apply without rushing.',
+    later: 'Plenty of time. Use it to strengthen your profile, test scores or savings.',
+  },
+};
+
+// Generic preparation checklists. Not legal advice; exact documents depend on the country and visa type.
+export const checklists = [
+  { key: 'study', tab: 'Study', items: ['Valid passport', 'Academic transcripts and certificates', 'English test score (if required)', 'Statement of purpose', 'Letters of recommendation', 'Proof of funds', 'Offer or admission letter'] },
+  { key: 'careers', tab: 'Careers', items: ['Valid passport', 'Updated international-format CV', 'Degree and experience certificates', 'Credential evaluation (where required)', 'Reference letters', 'Job offer (for most work routes)'] },
+  { key: 'visit', tab: 'Visit', items: ['Valid passport', 'Travel itinerary', 'Proof of funds / bank statements', 'Invitation letter (for family visits)', 'Employment or study proof', 'Travel insurance'] },
+  { key: 'business', tab: 'Business', items: ['Valid passport', 'Company registration documents', 'Invitation from overseas business contact', 'Business plan or meeting agenda', 'Financial statements'] },
+];
+export const checklistNote = 'A general starting point, not legal advice. Exact documents depend on the country and visa type.';
+
+export const process = [
+  { step: '01', title: 'Tell us your goals', body: 'Share your destination ideas, background, budget and timeline.' },
+  { step: '02', title: 'Review your options', body: 'We compare realistic pathways, requirements, costs and timelines with you.' },
+  { step: '03', title: 'Prepare your roadmap', body: 'You get a written checklist of next steps and documents, with dates.' },
+  { step: '04', title: 'Move ahead informed', body: 'We support you within the agreed scope as you apply and prepare to travel.' },
+];
+
+export const testimonials = [
+  { quote: 'They told me honestly which universities were a stretch and which were realistic. That saved me months.', name: 'Illustrative client', role: 'Master’s applicant' },
+  { quote: 'The document checklist was so clear my parents could follow it too.', name: 'Illustrative client', role: 'Visitor visa applicant' },
+  { quote: 'Practical advice on reshaping my CV for European employers. No false promises.', name: 'Illustrative client', role: 'Software engineer' },
+]; // illustrative, not real reviews
+
+export const faqs = [
+  { q: 'Can you guarantee my visa or admission?', a: 'No one can. Decisions are made by universities, employers and immigration authorities. We help you understand requirements and prepare a complete, honest application.' },
+  { q: 'Do you place people in jobs abroad?', a: 'No. Our careers service is guidance only: profile preparation, research and interview practice. In India, recruitment for overseas jobs requires a government licence, so check any agency offering placements.' },
+  { q: 'Is the first consultation free?', a: 'Yes, the first 30-minute discovery call is free. Any paid service is quoted in writing before we start.' },
+  { q: 'Can we meet online?', a: 'Yes. Video consultations work just as well as office visits.' },
+  { q: 'Where do your requirements come from?', a: 'We work from official government and university sources and link to them so you can check for yourself.' },
+];
+
+export const consult = {
+  steps: ['About you', 'Your plans', 'Contact'],
+  interests: ['Study abroad', 'Overseas careers', 'Visitor guidance', 'Global business', 'Not sure yet'],
+  destinations: ['Canada', 'United Kingdom', 'Australia', 'United States', 'Germany', 'Ireland', 'Undecided'],
+  contactModes: ['Phone call', 'WhatsApp', 'Video call', 'Office visit'],
+};
