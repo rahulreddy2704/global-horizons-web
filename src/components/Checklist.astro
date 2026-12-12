@@ -1,0 +1,111 @@
+---
+// 005 • Get ready. Accessible tabs (roving tabindex, arrow/Home/End keys) with a tick list per goal.
+// Ticks live in the DOM only (memory for this page view); "Copy checklist" puts the current list on the clipboard.
+import Eyebrow from './Eyebrow.astro';
+import { checklistNote, checklistUi, checklists } from '../data/site';
+---
+<section id="checklist" aria-labelledby="checklist-title" class="mx-auto max-w-6xl px-6 py-28 md:py-36">
+  <div class="grid gap-12 md:grid-cols-12 md:gap-10">
+    <div class="md:col-span-5">
+      <Eyebrow number="005" label="Get ready" />
+      <h2 id="checklist-title" class="mt-6 text-5xl md:text-6xl">A checklist for <em class="italic text-sand-dark">every goal.</em></h2>
+      <p class="mt-5 text-slate">{checklistUi.intro}</p>
+      <p class="mt-6 text-sm text-slate">{checklistNote}</p>
+    </div>
+
+    <div class="md:col-span-7">
+      <div role="tablist" aria-label="Checklist by goal" class="flex flex-wrap gap-2 rounded-full bg-mist p-1.5">
+        {checklists.map((c, i) => (
+          <button type="button" role="tab" id={`tab-${c.key}`} aria-controls={`panel-${c.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab class="rounded-full px-5 py-2.5 text-sm font-semibold text-navy transition aria-selected:bg-navy aria-selected:text-paper">
+            {c.tab}
+          </button>
+        ))}
+      </div>
+
+      {checklists.map((c, i) => (
+        <div role="tabpanel" id={`panel-${c.key}`} aria-labelledby={`tab-${c.key}`} tabindex="0" hidden={i !== 0} data-panel class="mt-6 rounded-panel bg-paper p-6 ring-1 ring-navy/10 md:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <p class="text-sm font-semibold text-navy" data-progress aria-live="polite">{checklistUi.progress(0, c.items.length)}</p>
+            <button type="button" data-copy class="rounded-full border-2 border-navy/20 px-4 py-2 text-sm font-semibold text-navy transition hover:border-navy">{checklistUi.copy}</button>
+          </div>
+          <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-mist" aria-hidden="true">
+            <div data-bar class="h-full w-0 rounded-full bg-teal transition-[width] duration-300 motion-reduce:transition-none"></div>
+          </div>
+          <ul class="mt-6 divide-y divide-navy/10">
+            {c.items.map((item) => (
+              <li>
+                <label class="flex cursor-pointer items-start gap-4 py-3.5">
+                  <input type="checkbox" data-item class="mt-1 size-5 shrink-0 accent-navy" />
+                  <span class="text-lg text-navy">{item}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <p data-copy-status class="mt-4 min-h-6 text-sm text-slate" role="status"></p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { checklistUi, checklists } from '../data/site';
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+
+  function activate(index: number, focus = false) {
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
+      if (panel) panel.hidden = !selected;
+      if (selected && focus) tab.focus();
+    });
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => activate(i));
+    tab.addEventListener('keydown', (e) => {
+      let next: number | null = null;
+      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') next = 0;
+      if (e.key === 'End') next = tabs.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        activate(next, true);
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel, pi) => {
+    const list = checklists[pi];
+    const boxes = Array.from(panel.querySelectorAll<HTMLInputElement>('[data-item]'));
+    const progress = panel.querySelector<HTMLElement>('[data-progress]')!;
+    const bar = panel.querySelector<HTMLElement>('[data-bar]')!;
+    const status = panel.querySelector<HTMLElement>('[data-copy-status]')!;
+
+    const update = () => {
+      const done = boxes.filter((b) => b.checked).length;
+      progress.textContent = checklistUi.progress(done, boxes.length);
+      bar.style.width = `${(done / boxes.length) * 100}%`;
+    };
+    boxes.forEach((b) => b.addEventListener('change', update));
+
+    panel.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', async () => {
+      const lines = [
+        `${list.tab} checklist (Global Horizons, illustrative)`,
+        ...list.items.map((item, idx) => `[${boxes[idx].checked ? 'x' : ' '}] ${item}`),
+        '',
+        'A general starting point, not legal advice.',
+      ];
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        status.textContent = checklistUi.copied;
+      } catch {
+        status.textContent = checklistUi.copyFailed;
+      }
+    });
+  });
+</script>
