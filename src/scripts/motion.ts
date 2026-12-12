@@ -24,7 +24,10 @@ if (!reduce) {
     gsap.fromTo(words, { opacity: 0.15 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
   });
 
+  // Counters animate only when they start below the fold. Anything visible on first paint keeps its
+  // final value from the HTML, so it never flashes to 0.
   gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
     const end = Number(el.dataset.count);
     const obj = { v: 0 };
     el.textContent = '0';

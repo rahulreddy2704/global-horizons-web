@@ -11,7 +11,9 @@
   --color-navy-deep: #10252e;
   --color-teal: #2f6b6f;
   --color-sand: #d9b77e;       /* decorative / on dark backgrounds */
-  --color-sand-dark: #8a6a35;  /* sand text on light backgrounds (AA) */
+  /* sand-dark: 4.8:1 on paper (AA pass) but 4.4:1 on mist (fails AA for body text).
+     Use sand-dark on paper only. On mist cards use navy or slate for text. Do not change this value. */
+  --color-sand-dark: #8a6a35;
   --color-slate: #5b6b70;
 
   --font-display: "Instrument Serif", Georgia, serif;

@@ -29,6 +29,8 @@ export const nav = [
   { label: 'FAQ', href: '#faq' },
 ];
 export const navCta = { label: 'Free consultation', href: '#consult' };
+// Extra links shown only in the mobile menu (the desktop pill keeps five links plus the CTA).
+export const mobileExtra = [{ label: 'Get ready', href: '#checklist' }];
 
 export const hero = {
   badge: 'Concept website by Smanv Info Tech',
@@ -119,11 +121,13 @@ export const testimonials = [
   { quote: 'Practical advice on reshaping my CV for European employers. No false promises.', name: 'Illustrative client', role: 'Software engineer' },
 ]; // illustrative, not real reviews
 export const testimonialsLabel = 'Illustrative client stories';
+// When true, every testimonial card shows a visible "Sample" tag. The section label above always stays.
+export const showTestimonials = false;
 
 export const faqs = [
   { q: 'Can you guarantee my visa or admission?', a: 'No one can. Decisions are made by universities, employers and immigration authorities. We help you understand requirements and prepare a complete, honest application.' },
   { q: 'Do you place people in jobs abroad?', a: 'No. Our careers service is guidance only: profile preparation, research and interview practice. In India, recruitment for overseas jobs requires a government licence, so check any agency offering placements.' },
-  { q: 'Is the first consultation free?', a: 'Illustrative: in this concept site the first 30-minute discovery call is free. Any paid service would be quoted in writing before we start.' },
+  { q: 'What happens in the first conversation?', a: 'We listen to your goals, explain the realistic options and agree on what to do next. If we suggest a paid service, its scope and fees are explained before you decide.' },
   { q: 'Can we meet online?', a: 'Yes. Video consultations work just as well as office visits.' },
   { q: 'Where do your requirements come from?', a: 'We work from official government and university sources and link to them so you can check for yourself.' },
 ];
@@ -162,7 +166,7 @@ export const consult = {
   next: 'Next',
   submit: 'Send enquiry',
   successTitle: 'Thank you. Your enquiry is ready.',
-  successBody: 'If a live form endpoint is connected, we will reply within 48 hours (illustrative). Otherwise your summary has opened in WhatsApp so you can send it.',
+  successBody: 'If a live form endpoint is connected, we will reply to your enquiry. Otherwise your summary has opened in WhatsApp so you can send it.',
 };
 
 export const footer = {
